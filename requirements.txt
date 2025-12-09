@@ -1,0 +1,5 @@
+Django==6.0
+djangorestframework
+djangorestframework_simplejwt
+python-dotenv
+django-filters
