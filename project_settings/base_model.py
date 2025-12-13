@@ -27,12 +27,25 @@ class SoftDeleteManager(models.Manager):
         return SoftDeleteQuerySet(self.model, using=self._db)
 
 
+class StatusChoices(models.TextChoices):
+    ACTIVE = 'active', 'Active'
+    INACTIVE = 'inactive', 'Inactive'
+    PENDING = 'pending', 'Pending'
+    SUSPENDED = 'suspended', 'Suspended'
+    REJECTED = 'rejected', 'Rejected'
+    VERIFIED = 'verified', 'Verified'
+    OVER = 'over', 'Over'
+    COMPLETE = 'complete', 'Complete'
+
 class BaseModel(models.Model):
     uuid = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    status = models.CharField(max_length=20, choices=StatusChoices.choices, default=StatusChoices.ACTIVE)
     metadata = models.JSONField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     deleted_at = models.DateTimeField(null=True, blank=True)
+    deleted_by = models.ForeignKey('core.User', null=True, blank=True, on_delete=models.SET_NULL, related_name='+')
+    updated_by = models.ForeignKey('core.User', null=True, blank=True, on_delete=models.SET_NULL, related_name='+')
 
     objects = SoftDeleteManager()
     all_objects = SoftDeleteManager() 

@@ -30,7 +30,11 @@ THIRD_PARTY_APPS = [
 
 CUSTOM_APPS = [
     'core',
-    'hotel'
+    'hotel',
+    'notice',
+    'booking',
+    'hrm',
+    'notifications'
 ]
 
 INSTALLED_APPS = DEFAULT_APPS + THIRD_PARTY_APPS + CUSTOM_APPS

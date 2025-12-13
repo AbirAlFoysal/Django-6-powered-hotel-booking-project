@@ -5,13 +5,16 @@ from urllib.parse import quote
 from project_settings.base_model import BaseModel
 
 
-class CustomUserManager(UserManager):
-    """Custom manager for User model with email as USERNAME_FIELD."""
+class Company(BaseModel):
+    name = models.CharField(max_length=128)
+    base_line = models.CharField(max_length=512, blank=True, null=True)
+    logo = models.URLField(max_length=200, blank=True, null=True)
+    address= models.CharField(max_length=256, null=True, blank=True)
 
+
+
+class CustomUserManager(UserManager):
     def create_user(self, email, password=None, **extra_fields):
-        """
-        Create and save a regular user with the given email and password.
-        """
         if not email:
             raise ValueError('Email is required.')
         
@@ -38,6 +41,7 @@ class CustomUserManager(UserManager):
 
 class User(AbstractUser, BaseModel):
     avatar = models.URLField(null=True, blank=True)
+    company = models.OneToOneField(Company, on_delete=models.CASCADE, null=True, blank=True)
     email = models.EmailField(unique=True)
 
     USERNAME_FIELD = 'email'
