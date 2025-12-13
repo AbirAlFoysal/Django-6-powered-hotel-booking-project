@@ -3,7 +3,7 @@ from django.urls import path, include
 
 v1_api_patterns = [
     path('admin/', admin.site.urls),
-    path('auth/', include('user.urls')),
+    path('auth/', include('core.urls')),
     path('hotels/', include('hotel.urls')),
 ]
 

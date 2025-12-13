@@ -2,7 +2,7 @@ from django.urls import path
 from rest_framework_simplejwt.views import TokenRefreshView
 from . import views
 
-app_name = 'user'
+app_name = 'core'
 
 urlpatterns = [
     # Authentication endpoints

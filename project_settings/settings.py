@@ -29,7 +29,7 @@ THIRD_PARTY_APPS = [
 ]
 
 CUSTOM_APPS = [
-    'user',
+    'core',
     'hotel'
 ]
 
@@ -111,4 +111,4 @@ SIMPLE_JWT = {
     'USER_ID_CLAIM': 'user_id',
 }
 
-AUTH_USER_MODEL = 'user.User'
+AUTH_USER_MODEL = 'core.User'
